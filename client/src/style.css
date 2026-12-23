@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f3f6f5; color: #17302b; }
+input, select, button { font: inherit; padding: 10px 12px; border: 1px solid #c5d5d1; border-radius: 8px; }
+button { background: #146356; border-color: #146356; color: #fff; cursor: pointer; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.danger { background: #b3261e; border-color: #b3261e; }
+.layout { display: flex; min-height: 100vh; }
+nav { display: flex; flex-direction: column; gap: 8px; width: 200px; padding: 20px; background: #0f3d35; }
+nav a { color: #fff; text-decoration: none; padding: 10px; border-radius: 8px; }
+nav a:hover { background: #1b5a4e; }
+main { flex: 1; min-width: 0; padding: 28px; }
+.card { background: #fff; padding: 20px; margin-bottom: 20px; border-radius: 12px; box-shadow: 0 2px 8px #0f3d3514; }
+.card h2 { margin-top: 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+.stats strong { display: block; font-size: 30px; }
+.login { display: grid; gap: 14px; max-width: 360px; margin: 12vh auto; padding: 28px; background: #fff; border-radius: 14px; box-shadow: 0 8px 30px #0f3d351f; }
+.add { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.password { display: flex; gap: 6px; }
+.password input { flex: 1; min-width: 0; }
+.scroll { overflow-x: auto; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e3ece9; white-space: nowrap; }
+.actions { display: flex; gap: 8px; }
+.badge { background: #d9f2e6; color: #11603f; padding: 3px 10px; border-radius: 20px; font-size: 14px; }
+.badge.off { background: #fbe1df; color: #8c1d18; }
+@media (max-width: 600px) { .layout { flex-direction: column; } nav { width: 100%; } main { padding: 14px; } }
+.overlay { position: fixed; inset: 0; background: #0006; display: flex; justify-content: flex-end; }
+.drawer { width: min(380px, 100%); background: #fff; padding: 24px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
