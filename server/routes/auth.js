@@ -51,7 +51,21 @@ router.post('/login', limiter, async (req, res) => {
   const { password_hash, ...safeUser } = user; // never send the hash
   res.json(safeUser);
 });
+  const cookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: 'lax',
+  path: '/'
+};
 
+// Login route ke andar (res.cookie ki jagah):
+res.cookie('token', token, {
+  ...cookieOptions,
+  maxAge: 24 * 60 * 60 * 1000
+});
+
+// Logout route ke andar (res.clearCookie ki jagah):
+res.clearCookie('token', cookieOptions);
 router.post('/logout', (req, res) => res.clearCookie('token').json({ message: 'Logged out' }));
 router.get('/me', requireAuth, (req, res) => res.json(req.user));
 

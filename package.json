@@ -1,8 +1,9 @@
 {
   "name": "super-admin-panel",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "npm install --prefix client --include=dev && npm run build --prefix client && npm install --prefix server",
-    "start": "npm start --prefix server"
+    "build": "npm install --prefix server && npm install --prefix client --include=dev && npm run build --prefix client",
+    "start": "node server/server.js"
   }
 }
