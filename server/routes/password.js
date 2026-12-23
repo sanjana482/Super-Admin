@@ -10,6 +10,28 @@ const mailer = nodemailer.createTransport({
 });
 const hash = t => crypto.createHash('sha256').update(t).digest('hex');
 
+async function sendResetMail(to, subject, text) {
+  if (process.env.GOOGLE_SCRIPT_URL) {
+    const res = await fetch(process.env.GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ to, subject, text }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.ok === false) {
+      throw new Error(data.error || `Google Script error (${res.status})`);
+    }
+    return;
+  }
+
+  await mailer.sendMail({
+    from: process.env.MAIL_USER,
+    to,
+    subject,
+    text,
+  });
+}
+
 router.post('/forgot', rateLimit({ windowMs: 15 * 60 * 1000, limit: 5 }), async (req, res) => {
   const email = req.body?.email || '';
   const token = crypto.randomBytes(32).toString('hex');
@@ -17,10 +39,11 @@ router.post('/forgot', rateLimit({ windowMs: 15 * 60 * 1000, limit: 5 }), async 
     `UPDATE users SET reset_hash=?, reset_expires=DATE_ADD(NOW(), INTERVAL 15 MINUTE)
      WHERE email=? AND is_active=TRUE`, [hash(token), email]);
   if (result.affectedRows) {
-    mailer.sendMail({
-      from: process.env.MAIL_USER, to: email, subject: 'Reset your password',
-      text: `Reset link (valid for 15 minutes): ${process.env.APP_URL}/reset/${token}`,
-    }).catch(err => console.error(err.message));
+    sendResetMail(
+      email,
+      'Reset your password',
+      `Reset link (valid for 15 minutes): ${process.env.APP_URL}/reset/${token}`
+    ).catch(err => console.error('Mail error:', err.message));
   }
   // same reply for every email, so nobody can find out who has an account
   res.json({ message: 'If the email exists, a reset link has been sent' });
